@@ -1,5 +1,7 @@
 ---
-import '../styles/global.css';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
 
 const pagetitle = "About me";
 const identity = {
@@ -16,7 +18,7 @@ const goal = 3;
 
 const skillColor = "red";
 const fontWeight = "bold";
-const textCase = "uppercase"
+const textCase = "uppercase";
 ---
 
 <html lang="en">
@@ -27,7 +29,7 @@ const textCase = "uppercase"
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{pagetitle}</title>
-    <style define:vars={{skillColor, fontWeight, textCase}}>
+    <style define:vars={{ skillColor, fontWeight, textCase }}>
       h1 {
         color: purple;
         font-size: 4rem;
@@ -40,9 +42,7 @@ const textCase = "uppercase"
     </style>
   </head>
 
-  <a href="/">Home</a>
-  <a href="/about/">About</a>
-  <a href="/blog/">Blog</a>
+  <Header />
 
   <body>
     <h1>{pagetitle}</h1>
@@ -86,5 +86,10 @@ const textCase = "uppercase"
     ) : (
       <p>My goal is not 3 days.</p>
     )}
+
+    <Footer />
+    <script>
+      import "../scripts/menu.js";
+    </script>
   </body>
 </html>

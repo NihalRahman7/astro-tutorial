@@ -1,5 +1,7 @@
 ---
-import '../styles/global.css';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
 
 const pagetitle = "My Astro Learning Blog";
 ---
@@ -14,9 +16,7 @@ const pagetitle = "My Astro Learning Blog";
     <title>{pagetitle}</title>
   </head>
 
-  <a href="/">Home</a>
-  <a href="/about/">About</a>
-  <a href="/blog/">Blog</a>
+  <Header />
 
   <body>
     <h1>{pagetitle}</h1>
@@ -32,5 +32,10 @@ const pagetitle = "My Astro Learning Blog";
         <a href="/posts/post-3/">Post 3</a>
       </li>
     </ul>
+
+    <Footer />
+    <script>
+      import "../scripts/menu.js";
+    </script>
   </body>
 </html>
